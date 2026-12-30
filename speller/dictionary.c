@@ -15,8 +15,10 @@ typedef struct node
     struct node *next;
 } node;
 
-// TODO: Choose number of buckets in hash table
-enum { N = 26 };
+enum
+{
+    N = 262144
+};
 
 // Hash table
 node *table[N];
@@ -55,7 +57,7 @@ unsigned int hash(const char *word)
         }
         value = ((value << 5) + value) + c;
     }
-    return value % N;
+    return value & (N - 1);
 }
 
 // Loads dictionary into memory, returning true if successful, else false
